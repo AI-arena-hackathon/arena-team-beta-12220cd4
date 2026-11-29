@@ -1,0 +1,14 @@
+{
+  "name": "stablecoin-class-relief-compliance-suite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Auto-generates ASIC class-relief disclosure documents and audit logs for stablecoin intermediaries.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.12"
+  }
+}

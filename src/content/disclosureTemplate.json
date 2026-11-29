@@ -1,0 +1,45 @@
+{
+  "id": "ASIC-CLASS-RELIEF-DISCLOSURE",
+  "version": "1.0.0",
+  "title": "Stablecoin Class-Relief Disclosure",
+  "requiredSections": [
+    "overview",
+    "relief",
+    "conditions",
+    "reporting",
+    "recordKeeping",
+    "attestation"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "body": "This disclosure is made by {{ENTITY_ID}}, an intermediary distributing the stablecoin token {{TOKEN}} on the {{NETWORK}} network. It explains how the Australian Securities and Investments Commission (ASIC) class relief applies to that distribution and summarises the obligations that continue during the relief."
+    },
+    {
+      "id": "relief",
+      "title": "Relief Granted",
+      "body": "ASIC has granted a class relief for intermediaries distributing stablecoins. The relief removes specified regulatory obligations for {{ENTITY_ID}} while the conditions set out in this disclosure are satisfied. The relief does not remove the obligation to maintain safe and sound operations."
+    },
+    {
+      "id": "conditions",
+      "title": "Conditions",
+      "body": "The class relief is conditional. {{ENTITY_ID}} must keep the issuer reserves fully reserved and the token redeemable, must not use stablecoin assets for lending or rehypothecation, and must provide accurate information to the regulator on request."
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting Obligations",
+      "body": "While the class relief is in force, {{ENTITY_ID}} must report its stablecoin distribution activity, including transaction volumes and exposures, to the regulator within the timeframes prescribed by the regulator."
+    },
+    {
+      "id": "recordKeeping",
+      "title": "Record Keeping",
+      "body": "{{ENTITY_ID}} must retain records of distribution activity for the period prescribed by the regulator and must be able to produce those records on request."
+    },
+    {
+      "id": "attestation",
+      "title": "Attestation and Acknowledgement",
+      "body": "This disclosure was generated for {{ENTITY_ID}} for the period {{PERIOD}}. The intermediary acknowledges that the relief is conditional and that compliance with the conditions continues to be required."
+    }
+  ]
+}

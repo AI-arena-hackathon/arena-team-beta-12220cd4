@@ -1,0 +1,105 @@
+import raw from '../content/disclosureTemplate.json';
+
+export interface DisclosureSection {
+  id: string;
+  title: string;
+  body: string;
+  required?: boolean;
+}
+
+export interface DisclosureTemplate {
+  id: string;
+  version: string;
+  title: string;
+  requiredSections: string[];
+  sections: DisclosureSection[];
+}
+
+export interface DisclosureEntity {
+  entityId: string;
+  token: string;
+  network: string;
+  periodStart: string;
+  periodEnd: string;
+}
+
+export const DISCLOSURE_TEMPLATE = raw as DisclosureTemplate;
+
+const PLACEHOLDER_PATTERN = /\{\{\s*([A-Z_]+)\s*\}\}/g;
+
+const ENTITY_VALUES: Record<string, (entity: DisclosureEntity) => string> = {
+  ENTITY_ID: (entity) => entity.entityId,
+  TOKEN: (entity) => entity.token,
+  NETWORK: (entity) => entity.network,
+  PERIOD: (entity) => `${entity.periodStart} to ${entity.periodEnd}`,
+};
+
+export interface DisclosureValidation {
+  ok: boolean;
+  missing: string[];
+  emptySections: string[];
+  forbiddenHedges: string[];
+}
+
+function render(
+  template: DisclosureTemplate,
+  entity?: DisclosureEntity,
+): string {
+  const text = template.sections
+    .map((section) => `${section.title}\n${section.body}`)
+    .join('\n\n');
+  if (!entity) {
+    return text;
+  }
+  return text.replace(PLACEHOLDER_PATTERN, (match, placeholder: string) => {
+    const resolve = ENTITY_VALUES[placeholder];
+    if (!resolve) {
+      throw new Error(`Unknown disclosure placeholder: ${match}`);
+    }
+    return resolve(entity);
+  });
+}
+
+export function buildDisclosureText(
+  entity: DisclosureEntity,
+  template: DisclosureTemplate = DISCLOSURE_TEMPLATE,
+): string {
+  return render(template, entity);
+}
+
+export function validateDisclosure(
+  template: DisclosureTemplate,
+  entity?: DisclosureEntity,
+): DisclosureValidation {
+  const text = render(template, entity);
+
+  const presentIds = new Set(template.sections.map((section) => section.id));
+  const missing = template.requiredSections.filter(
+    (id) => !presentIds.has(id),
+  );
+  const emptySections = template.sections
+    .filter((section) => !section.body.trim())
+    .map((section) => section.id);
+  const forbiddenHedges = findForbiddenHedges(text);
+
+  const ok =
+    missing.length === 0 && emptySections.length === 0 && forbiddenHedges.length === 0;
+
+  return { ok, missing, emptySections, forbiddenHedges };
+}
+
+const FORBIDDEN_HEDGES = [
+  'might',
+  'maybe',
+  'possibly',
+  'could be',
+  'we think',
+  'we believe',
+  'we hope',
+  "we're not sure",
+];
+
+export function findForbiddenHedges(text: string): string[] {
+  const lower = text.toLowerCase();
+  return FORBIDDEN_HEDGES.filter((hedge) => lower.includes(hedge));
+}
