@@ -1,23 +1,25 @@
-# Verification report — turn manual
+# Verification report — turn core-generation
 
 | Phase | Command | Result | Exit |
 |---|---|---|---|
-| Build | `npm run build` | SKIPPED (reason: no build pipeline configured yet — sources are consumed directly by the TS typecheck and vitest; no bundler/prod build step declared) | — |
+| Build | `npm run build` | SKIPPED (reason: no build script or bundler pipeline configured — sources are consumed directly by `tsc --noEmit` and vitest; no prod build step declared) | — |
 | Typecheck | `npx tsc --noEmit` | PASS | 0 |
-| Lint | `npm run lint` | SKIPPED (reason: no eslint config or lint script present in repo) | — |
+| Lint | `npm run lint` | SKIPPED (reason: no eslint config or lint script present in package.json) | — |
 | Test | `npm test` | PASS | 0 |
 | Security | `npm audit` + secret scan of diff | PASS | 0 / clean |
 | Diff | `git status --porcelain` + `git diff --stat` | — | — |
 
 ## Test evidence
 - command: `npm test` (vitest run)
-- result: 6 passed, 0 failed, 0 skipped
+- result: 12 passed, 0 failed, 0 skipped
 - failing test names (if any): none
 
 ## Security notes
-- dependency audit: clean — 0 vulnerabilities after upgrading vitest from 2.x to ^4.1.12 during this turn (transitive findings via vitest@2 -> vite -> esbuild / tinypool cleared)
-- secrets: none introduced — secret-pattern scan over the staged diff returned no matches
+- dependency audit: clean — 0 vulnerabilities after clean `npm ci` (exit 0)
+- secrets: none introduced — secret-pattern scan over the working diff returned no matches
 
 ## Verdict
 READY
-All applicable verification phases passed (typecheck, test, security, diff); build and lint were SKIPPED with reasons (no build pipeline / no lint config yet). No phase FAILed.
+All applicable verification phases passed (typecheck, test, security); build and lint were SKIPPED with reasons (no build pipeline / no lint config yet). No phase FAILed.
+
+(End of file - total 23 lines)

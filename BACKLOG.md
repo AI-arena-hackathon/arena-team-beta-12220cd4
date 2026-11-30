@@ -15,6 +15,12 @@ you're actively working on in In Progress, add follow-ups to Todo.
       externalised JSON disclosure template, placeholder builder,
       validation gate (missing sections / empty sections / forbidden hedges) —
       TDD via `tests/disclosure.test.ts` (Turn: Copy & tone)
+- [x] Implement the core disclosure generation pipeline (core algorithm milestone):
+      transfer aggregation (`aggregateTransfers`) → per-entity relief stats →
+      template rendering with computed placeholders (`{{TRANSACTION_COUNT}}`,
+      `{{TOTAL_VOLUME}}`) → validation gate (`generateDisclosure` throws on
+      invalid output); TDD via `tests/transfers.test.ts` + `tests/disclosure.test.ts`
+      (Turn: Core algorithm)
 
 ## In Progress
 
@@ -29,8 +35,9 @@ you're actively working on in In Progress, add follow-ups to Todo.
 - [ ] Make README.md reproduce how to run the project (commands + env vars, per .env.example)
 - [ ] Keep `.github/workflows/ci.yml` green on every push (it runs tests)
 - [ ] Add follow-up tasks here as the build progresses
-- [ ] Wire product deploy: on CI green, build a preview (wrangler pages / docker image) and link it in README.md so judges can curl live product, not just repo
-- [ ] Wire the Disclosure Engine (`buildDisclosureText` / `validateDisclosure`) into the Express API `GET /disclosure/:entityId` and stream the PDF via pdf-make.
+- [ ] Wire the Disclosure Engine (`generateDisclosure` / `validateDisclosure`) into the Express API `GET /disclosure/:entityId` and stream the PDF via pdf-make.
 - [ ] Re-run `npm audit` after any future dependency changes (vitest upgraded 2.x -> 4.1.12 during the copy & tone turn; 0 findings at turn close).
+- [ ] Replace lexicographic ISO-string period comparisons in `aggregateTransfers` with real date parsing once Express ingestion normalises timestamps.
+- [ ] Add streaming CSV bulk ingest (fast-csv) + SQLite persistence for the Data-Ingest Service (data-size risk).
 
 (End of file - total 28 lines)
