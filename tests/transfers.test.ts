@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { aggregateTransfers } from '../src/lib/transfers';
-import type { DisclosureStats, TokenTransfer } from '../src/lib/transfers';
+import { aggregateTransfers, validateTransfer } from '../src/lib/transfers';
+import type { DisclosureStats, TokenTransfer, TransferValidation } from '../src/lib/transfers';
 
 const TRANSFERS: TokenTransfer[] = [
   { id: 't1', entityId: 'ENT-001', token: 'USDY', amount: 10, timestamp: '2026-02-01T00:00:00Z' },
@@ -37,5 +37,90 @@ describe('aggregateTransfers', () => {
     expect(stats.totalVolume).toBe(0);
     expect(stats.firstActivity).toBeNull();
     expect(stats.lastActivity).toBeNull();
+  });
+});
+
+describe('validateTransfer', () => {
+  it('accepts a well-formed token transfer', () => {
+    const result: TransferValidation = validateTransfer({
+      id: 't1',
+      entityId: 'ENT-001',
+      token: 'USDY',
+      amount: 10,
+      timestamp: '2026-02-01T00:00:00Z',
+    });
+
+    expect(result.ok).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
+
+  it('flags a missing entity identifier', () => {
+    const result = validateTransfer({
+      id: 't1',
+      entityId: '',
+      token: 'USDY',
+      amount: 10,
+      timestamp: '2026-02-01T00:00:00Z',
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.errors).toContain('entityId is required');
+  });
+
+  it('flags a missing token symbol', () => {
+    const result = validateTransfer({
+      id: 't1',
+      entityId: 'ENT-001',
+      token: '',
+      amount: 10,
+      timestamp: '2026-02-01T00:00:00Z',
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.errors).toContain('token is required');
+  });
+
+  it('flags a missing or non-positive amount', () => {
+    const missing = validateTransfer({
+      id: 't1',
+      entityId: 'ENT-001',
+      token: 'USDY',
+      amount: 0,
+      timestamp: '2026-02-01T00:00:00Z',
+    });
+    const negative = validateTransfer({
+      id: 't1',
+      entityId: 'ENT-001',
+      token: 'USDY',
+      amount: -5,
+      timestamp: '2026-02-01T00:00:00Z',
+    });
+
+    expect(missing.ok).toBe(false);
+    expect(missing.errors).toContain('amount must be a positive number');
+    expect(negative.ok).toBe(false);
+    expect(negative.errors).toContain('amount must be a positive number');
+  });
+
+  it('flags a missing or unparseable timestamp', () => {
+    const missing = validateTransfer({
+      id: 't1',
+      entityId: 'ENT-001',
+      token: 'USDY',
+      amount: 10,
+      timestamp: '',
+    });
+    const invalid = validateTransfer({
+      id: 't1',
+      entityId: 'ENT-001',
+      token: 'USDY',
+      amount: 10,
+      timestamp: 'not-a-timestamp',
+    });
+
+    expect(missing.ok).toBe(false);
+    expect(missing.errors).toContain('timestamp is required');
+    expect(invalid.ok).toBe(false);
+    expect(invalid.errors).toContain('timestamp must be a valid ISO date');
   });
 });
