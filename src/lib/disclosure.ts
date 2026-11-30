@@ -1,3 +1,4 @@
+import { aggregateTransfers, type DisclosureStats, type TokenTransfer } from './transfers';
 import raw from '../content/disclosureTemplate.json';
 
 export interface DisclosureSection {
@@ -23,7 +24,15 @@ export interface DisclosureEntity {
   periodEnd: string;
 }
 
+export interface GeneratedDisclosure {
+  text: string;
+  stats: DisclosureStats;
+  validation: DisclosureValidation;
+}
+
 export const DISCLOSURE_TEMPLATE = raw as DisclosureTemplate;
+
+export type { DisclosureStats, TokenTransfer } from './transfers';
 
 const PLACEHOLDER_PATTERN = /\{\{\s*([A-Z_]+)\s*\}\}/g;
 
@@ -32,6 +41,21 @@ const ENTITY_VALUES: Record<string, (entity: DisclosureEntity) => string> = {
   TOKEN: (entity) => entity.token,
   NETWORK: (entity) => entity.network,
   PERIOD: (entity) => `${entity.periodStart} to ${entity.periodEnd}`,
+};
+
+const STAT_VALUES: Record<string, (stats: DisclosureStats) => string> = {
+  TRANSACTION_COUNT: (stats) => String(stats.transferCount),
+  TOTAL_VOLUME: (stats) => String(Math.round(stats.totalVolume * 100) / 100),
+};
+
+const EMPTY_STATS: DisclosureStats = {
+  entityId: '',
+  periodStart: '',
+  periodEnd: '',
+  transferCount: 0,
+  totalVolume: 0,
+  firstActivity: null,
+  lastActivity: null,
 };
 
 export interface DisclosureValidation {
@@ -44,6 +68,7 @@ export interface DisclosureValidation {
 function render(
   template: DisclosureTemplate,
   entity?: DisclosureEntity,
+  stats?: DisclosureStats,
 ): string {
   const text = template.sections
     .map((section) => `${section.title}\n${section.body}`)
@@ -51,10 +76,15 @@ function render(
   if (!entity) {
     return text;
   }
+  const resolvedStats = stats ?? EMPTY_STATS;
   return text.replace(PLACEHOLDER_PATTERN, (match, placeholder: string) => {
+    const statValue = STAT_VALUES[placeholder];
+    if (statValue) {
+      return statValue(resolvedStats);
+    }
     const resolve = ENTITY_VALUES[placeholder];
     if (!resolve) {
-      throw new Error(`Unknown disclosure placeholder: ${match}`);
+      throw new Error(`Unknown disclosure placeholder: {{${placeholder}}}`);
     }
     return resolve(entity);
   });
@@ -63,15 +93,17 @@ function render(
 export function buildDisclosureText(
   entity: DisclosureEntity,
   template: DisclosureTemplate = DISCLOSURE_TEMPLATE,
+  stats: DisclosureStats = EMPTY_STATS,
 ): string {
-  return render(template, entity);
+  return render(template, entity, stats);
 }
 
 export function validateDisclosure(
   template: DisclosureTemplate,
   entity?: DisclosureEntity,
+  stats?: DisclosureStats,
 ): DisclosureValidation {
-  const text = render(template, entity);
+  const text = render(template, entity, stats);
 
   const presentIds = new Set(template.sections.map((section) => section.id));
   const missing = template.requiredSections.filter(
@@ -86,6 +118,29 @@ export function validateDisclosure(
     missing.length === 0 && emptySections.length === 0 && forbiddenHedges.length === 0;
 
   return { ok, missing, emptySections, forbiddenHedges };
+}
+
+export function generateDisclosure(
+  entity: DisclosureEntity,
+  transfers: TokenTransfer[],
+  template: DisclosureTemplate = DISCLOSURE_TEMPLATE,
+): GeneratedDisclosure {
+  const stats = aggregateTransfers(
+    transfers,
+    entity.entityId,
+    entity.periodStart,
+    entity.periodEnd,
+  );
+  const text = buildDisclosureText(entity, template, stats);
+  const validation = validateDisclosure(template, entity, stats);
+
+  if (!validation.ok) {
+    throw new Error(
+      `Disclosure failed validation: missing=${validation.missing.join(', ')} empty=${validation.emptySections.join(', ')} forbiddenHedges=${validation.forbiddenHedges.join(', ')}`,
+    );
+  }
+
+  return { text, stats, validation };
 }
 
 const FORBIDDEN_HEDGES = [

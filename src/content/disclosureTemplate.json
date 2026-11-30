@@ -29,7 +29,7 @@
     {
       "id": "reporting",
       "title": "Reporting Obligations",
-      "body": "While the class relief is in force, {{ENTITY_ID}} must report its stablecoin distribution activity, including transaction volumes and exposures, to the regulator within the timeframes prescribed by the regulator."
+      "body": "While the class relief is in force, {{ENTITY_ID}} must report its stablecoin distribution activity, including {{TRANSACTION_COUNT}} transactions totalling {{TOTAL_VOLUME}}, to the regulator within the timeframes prescribed by the regulator."
     },
     {
       "id": "recordKeeping",

@@ -2,10 +2,11 @@ import { describe, it, expect } from 'vitest';
 import {
   DISCLOSURE_TEMPLATE,
   buildDisclosureText,
+  generateDisclosure,
   validateDisclosure,
   findForbiddenHedges,
 } from '../src/lib/disclosure';
-import type { DisclosureTemplate, DisclosureEntity } from '../src/lib/disclosure';
+import type { DisclosureTemplate, DisclosureEntity, DisclosureStats } from '../src/lib/disclosure';
 
 const ENTITY: DisclosureEntity = {
   entityId: 'ENT-001',
@@ -87,5 +88,44 @@ describe('findForbiddenHedges', () => {
     const text = buildDisclosureText(ENTITY);
 
     expect(findForbiddenHedges(text)).toEqual([]);
+  });
+});
+
+describe('generateDisclosure', () => {
+  it('builds validated disclosure text from the entity transfers', () => {
+    const result = generateDisclosure(ENTITY, [
+      { id: 't1', entityId: 'ENT-001', token: 'USDY', amount: 4, timestamp: '2026-02-01T00:00:00Z' },
+    ]);
+
+    expect(result.validation.ok).toBe(true);
+    expect(result.stats.transferCount).toBe(1);
+    expect(result.text).toContain('ENT-001');
+  });
+
+  it('throws when the generated disclosure fails validation', () => {
+    const broken: DisclosureTemplate = {
+      ...DISCLOSURE_TEMPLATE,
+      sections: DISCLOSURE_TEMPLATE.sections.filter((s) => s.id !== 'relief'),
+    };
+
+    expect(() => generateDisclosure(ENTITY, [], broken)).toThrow(/Disclosure failed validation/);
+  });
+});
+
+describe('buildDisclosureText with statistics', () => {
+  it('injects computed transfer statistics into the disclosure text', () => {
+    const stats: DisclosureStats = {
+      entityId: 'ENT-001',
+      periodStart: '2026-01-01',
+      periodEnd: '2026-06-30',
+      transferCount: 2,
+      totalVolume: 15.5,
+      firstActivity: '2026-02-01T00:00:00Z',
+      lastActivity: '2026-03-15T00:00:00Z',
+    };
+
+    const text = buildDisclosureText(ENTITY, DISCLOSURE_TEMPLATE, stats);
+
+    expect(text).toContain('2 transactions totalling 15.5');
   });
 });
