@@ -21,6 +21,16 @@ export interface TransferValidation {
   errors: string[];
 }
 
+export const EMPTY_DISCLOSURE_STATS: DisclosureStats = {
+  entityId: '',
+  periodStart: '',
+  periodEnd: '',
+  transferCount: 0,
+  totalVolume: 0,
+  firstActivity: null,
+  lastActivity: null,
+};
+
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?Z?)?$/;
 
 export function validateTransfer(transfer: TokenTransfer): TransferValidation {
@@ -64,6 +74,10 @@ export function aggregateTransfers(
       transfer.timestamp <= periodEnd,
   );
 
+  if (inPeriod.length === 0) {
+    return { ...EMPTY_DISCLOSURE_STATS, entityId, periodStart, periodEnd };
+  }
+
   const totalVolume = Math.round(
     inPeriod.reduce((sum, transfer) => sum + transfer.amount, 0) * 100,
   ) / 100;
@@ -75,7 +89,7 @@ export function aggregateTransfers(
     periodEnd,
     transferCount: inPeriod.length,
     totalVolume,
-    firstActivity: timestamps.length > 0 ? timestamps[0] : null,
-    lastActivity: timestamps.length > 0 ? timestamps[timestamps.length - 1] : null,
+    firstActivity: timestamps[0],
+    lastActivity: timestamps[timestamps.length - 1],
   };
 }

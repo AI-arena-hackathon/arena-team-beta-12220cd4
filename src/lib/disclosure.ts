@@ -1,4 +1,9 @@
-import { aggregateTransfers, type DisclosureStats, type TokenTransfer } from './transfers';
+import {
+  aggregateTransfers,
+  EMPTY_DISCLOSURE_STATS,
+  type DisclosureStats,
+  type TokenTransfer,
+} from './transfers';
 import raw from '../content/disclosureTemplate.json';
 
 export interface DisclosureSection {
@@ -22,6 +27,13 @@ export interface DisclosureEntity {
   network: string;
   periodStart: string;
   periodEnd: string;
+}
+
+export interface DisclosureValidation {
+  ok: boolean;
+  missing: string[];
+  emptySections: string[];
+  forbiddenHedges: string[];
 }
 
 export interface GeneratedDisclosure {
@@ -48,23 +60,6 @@ const STAT_VALUES: Record<string, (stats: DisclosureStats) => string> = {
   TOTAL_VOLUME: (stats) => String(Math.round(stats.totalVolume * 100) / 100),
 };
 
-const EMPTY_STATS: DisclosureStats = {
-  entityId: '',
-  periodStart: '',
-  periodEnd: '',
-  transferCount: 0,
-  totalVolume: 0,
-  firstActivity: null,
-  lastActivity: null,
-};
-
-export interface DisclosureValidation {
-  ok: boolean;
-  missing: string[];
-  emptySections: string[];
-  forbiddenHedges: string[];
-}
-
 function render(
   template: DisclosureTemplate,
   entity?: DisclosureEntity,
@@ -76,7 +71,7 @@ function render(
   if (!entity) {
     return text;
   }
-  const resolvedStats = stats ?? EMPTY_STATS;
+  const resolvedStats = stats ?? EMPTY_DISCLOSURE_STATS;
   return text.replace(PLACEHOLDER_PATTERN, (match, placeholder: string) => {
     const statValue = STAT_VALUES[placeholder];
     if (statValue) {
@@ -93,7 +88,7 @@ function render(
 export function buildDisclosureText(
   entity: DisclosureEntity,
   template: DisclosureTemplate = DISCLOSURE_TEMPLATE,
-  stats: DisclosureStats = EMPTY_STATS,
+  stats: DisclosureStats = EMPTY_DISCLOSURE_STATS,
 ): string {
   return render(template, entity, stats);
 }

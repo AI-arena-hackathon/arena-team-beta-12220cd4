@@ -38,6 +38,20 @@ describe('aggregateTransfers', () => {
     expect(stats.firstActivity).toBeNull();
     expect(stats.lastActivity).toBeNull();
   });
+
+  it('returns the full zeroed stats shape when the period has no activity', () => {
+    const stats = aggregateTransfers(TRANSFERS, 'ENT-009', '2026-01-01', '2026-06-30');
+
+    expect(stats).toEqual({
+      entityId: 'ENT-009',
+      periodStart: '2026-01-01',
+      periodEnd: '2026-06-30',
+      transferCount: 0,
+      totalVolume: 0,
+      firstActivity: null,
+      lastActivity: null,
+    });
+  });
 });
 
 describe('validateTransfer', () => {

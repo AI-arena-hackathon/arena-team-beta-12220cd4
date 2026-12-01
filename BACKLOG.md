@@ -21,6 +21,11 @@ you're actively working on in In Progress, add follow-ups to Todo.
       `{{TOTAL_VOLUME}}`) → validation gate (`generateDisclosure` throws on
       invalid output); TDD via `tests/transfers.test.ts` + `tests/disclosure.test.ts`
       (Turn: Core algorithm)
+- [x] Refactor disclosure stats duplication (refactor milestone): single source
+      of truth for the zeroed disclosure stats (`EMPTY_DISCLOSURE_STATS`) moved
+      into `src/lib/transfers.ts` and consumed by `src/lib/disclosure.ts`; full
+      zeroed-stats shape regression test added (`tests/transfers.test.ts`).
+      (Turn: Refactor)
 
 ## In Progress
 
@@ -39,5 +44,6 @@ you're actively working on in In Progress, add follow-ups to Todo.
 - [ ] Re-run `npm audit` after any future dependency changes (vitest upgraded 2.x -> 4.1.12 during the copy & tone turn; 0 findings at turn close).
 - [ ] Replace lexicographic ISO-string period comparisons in `aggregateTransfers` with real date parsing once Express ingestion normalises timestamps.
 - [ ] Add streaming CSV bulk ingest (fast-csv) + SQLite persistence for the Data-Ingest Service (data-size risk).
+- [ ] Consolidate the repeated broken-template fixture boilerplate in `tests/disclosure.test.ts` into a shared helper.
 
-(End of file - total 28 lines)
+(End of file - total 49 lines)
