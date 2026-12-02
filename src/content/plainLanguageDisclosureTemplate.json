@@ -1,0 +1,33 @@
+{
+  "id": "ASIC-CLASS-RELIEF-DISCLOSURE-PLAIN",
+  "version": "1.0.0",
+  "title": "Stablecoin Class-Relief Disclosure (Plain Language Summary)",
+  "requiredSections": [
+    "summary",
+    "conditions",
+    "reporting",
+    "attestation"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "body": "This summary explains the Australian Securities and Investments Commission (ASIC) class relief for {{ENTITY_ID}}, which distributes the stablecoin token {{TOKEN}} on the {{NETWORK}} network."
+    },
+    {
+      "id": "conditions",
+      "title": "Conditions",
+      "body": "{{ENTITY_ID}} must keep stablecoin assets fully reserved and able to be redeemed, must not use stablecoin assets for lending or rehypothecation, and must provide accurate information to the regulator on request."
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting",
+      "body": "During this period, {{ENTITY_ID}} reported {{TRANSACTION_COUNT}} transactions totalling {{TOTAL_VOLUME}} in stablecoin distribution activity to the regulator within the timeframes prescribed by the regulator."
+    },
+    {
+      "id": "attestation",
+      "title": "Attestation",
+      "body": "This summary was generated for {{ENTITY_ID}} for the period {{PERIOD}}. {{ENTITY_ID}} confirms that it understands the conditions and will comply with them."
+    }
+  ]
+}

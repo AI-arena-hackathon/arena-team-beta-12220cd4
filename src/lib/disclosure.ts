@@ -5,6 +5,7 @@ import {
   type TokenTransfer,
 } from './transfers';
 import raw from '../content/disclosureTemplate.json';
+import plainLanguageRaw from '../content/plainLanguageDisclosureTemplate.json';
 
 export interface DisclosureSection {
   id: string;
@@ -43,6 +44,8 @@ export interface GeneratedDisclosure {
 }
 
 export const DISCLOSURE_TEMPLATE = raw as DisclosureTemplate;
+
+export const DISCLOSURE_PLAIN_LANGUAGE_TEMPLATE = plainLanguageRaw as DisclosureTemplate;
 
 export type { DisclosureStats, TokenTransfer } from './transfers';
 
@@ -115,10 +118,10 @@ export function validateDisclosure(
   return { ok, missing, emptySections, forbiddenHedges };
 }
 
-export function generateDisclosure(
+function buildValidatedDisclosure(
   entity: DisclosureEntity,
   transfers: TokenTransfer[],
-  template: DisclosureTemplate = DISCLOSURE_TEMPLATE,
+  template: DisclosureTemplate,
 ): GeneratedDisclosure {
   const stats = aggregateTransfers(
     transfers,
@@ -136,6 +139,22 @@ export function generateDisclosure(
   }
 
   return { text, stats, validation };
+}
+
+export function generateDisclosure(
+  entity: DisclosureEntity,
+  transfers: TokenTransfer[],
+  template: DisclosureTemplate = DISCLOSURE_TEMPLATE,
+): GeneratedDisclosure {
+  return buildValidatedDisclosure(entity, transfers, template);
+}
+
+export function generatePlainLanguageDisclosure(
+  entity: DisclosureEntity,
+  transfers: TokenTransfer[],
+  template: DisclosureTemplate = DISCLOSURE_PLAIN_LANGUAGE_TEMPLATE,
+): GeneratedDisclosure {
+  return buildValidatedDisclosure(entity, transfers, template);
 }
 
 const FORBIDDEN_HEDGES = [
