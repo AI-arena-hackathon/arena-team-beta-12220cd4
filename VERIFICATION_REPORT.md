@@ -1,4 +1,4 @@
-# Verification report — turn refactor
+# Verification report — turn manual
 
 | Phase | Command | Result | Exit |
 |---|---|---|---|
@@ -11,12 +11,12 @@
 
 ## Test evidence
 - command: `npm test` (vitest run)
-- result: 18 passed, 0 failed, 0 skipped
+- result: 23 passed, 0 failed, 0 skipped
 - failing test names (if any): none
 
 ## Security notes
 - dependency audit: clean — 0 vulnerabilities after clean `npm ci` (exit 0)
-- secrets: none introduced — secret-pattern scan over the working diff returned no matches (only identifier hits like `TokenTransfer` were filtered out)
+- secrets: none introduced — secret-pattern scan over the working diff returned no matches
 
 ## Verdict
 READY

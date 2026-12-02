@@ -26,6 +26,12 @@ you're actively working on in In Progress, add follow-ups to Todo.
       into `src/lib/transfers.ts` and consumed by `src/lib/disclosure.ts`; full
       zeroed-stats shape regression test added (`tests/transfers.test.ts`).
       (Turn: Refactor)
+- [x] Add plain-language disclosure generator for end readers (accessibility &
+      reach milestone): simplified ASIC class-relief summary shipped as
+      `src/content/plainLanguageDisclosureTemplate.json`, rendered via the new
+      `generatePlainLanguageDisclosure` reusing the shared validated pipeline
+      (aggregation → render → gate); TDD via `tests/plainLanguage.test.ts`.
+      (Turn: Accessibility & reach)
 
 ## In Progress
 
@@ -45,5 +51,7 @@ you're actively working on in In Progress, add follow-ups to Todo.
 - [ ] Replace lexicographic ISO-string period comparisons in `aggregateTransfers` with real date parsing once Express ingestion normalises timestamps.
 - [ ] Add streaming CSV bulk ingest (fast-csv) + SQLite persistence for the Data-Ingest Service (data-size risk).
 - [ ] Consolidate the repeated broken-template fixture boilerplate in `tests/disclosure.test.ts` into a shared helper.
+- [ ] Add an audience switch (`intermediary` vs `plainLanguage`) to the Disclosure Engine so the future Express endpoint can serve the right tone per entity.
+- [ ] Version-bump the plain-language template alongside the legal template when ASIC wording changes (regulatory wording drift follow-up).
 
 (End of file - total 49 lines)
