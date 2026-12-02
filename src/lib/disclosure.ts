@@ -35,6 +35,7 @@ export interface DisclosureValidation {
   missing: string[];
   emptySections: string[];
   forbiddenHedges: string[];
+  draftMarkers: string[];
 }
 
 export interface GeneratedDisclosure {
@@ -50,6 +51,7 @@ export const DISCLOSURE_PLAIN_LANGUAGE_TEMPLATE = plainLanguageRaw as Disclosure
 export type { DisclosureStats, TokenTransfer } from './transfers';
 
 const PLACEHOLDER_PATTERN = /\{\{\s*([A-Z_]+)\s*\}\}/g;
+const DRAFT_MARKER_PATTERN = /\b(TODO|TBD|FIXME)\b/i;
 
 const ENTITY_VALUES: Record<string, (entity: DisclosureEntity) => string> = {
   ENTITY_ID: (entity) => entity.entityId,
@@ -111,11 +113,15 @@ export function validateDisclosure(
     .filter((section) => !section.body.trim())
     .map((section) => section.id);
   const forbiddenHedges = findForbiddenHedges(text);
+  const draftMarkers = findDraftMarkers(text);
 
   const ok =
-    missing.length === 0 && emptySections.length === 0 && forbiddenHedges.length === 0;
+    missing.length === 0 &&
+    emptySections.length === 0 &&
+    forbiddenHedges.length === 0 &&
+    draftMarkers.length === 0;
 
-  return { ok, missing, emptySections, forbiddenHedges };
+  return { ok, missing, emptySections, forbiddenHedges, draftMarkers };
 }
 
 function buildValidatedDisclosure(
@@ -134,7 +140,7 @@ function buildValidatedDisclosure(
 
   if (!validation.ok) {
     throw new Error(
-      `Disclosure failed validation: missing=${validation.missing.join(', ')} empty=${validation.emptySections.join(', ')} forbiddenHedges=${validation.forbiddenHedges.join(', ')}`,
+      `Disclosure failed validation: missing=${validation.missing.join(', ')} empty=${validation.emptySections.join(', ')} forbiddenHedges=${validation.forbiddenHedges.join(', ')} draftMarkers=${validation.draftMarkers.join(', ')}`,
     );
   }
 
@@ -171,4 +177,13 @@ const FORBIDDEN_HEDGES = [
 export function findForbiddenHedges(text: string): string[] {
   const lower = text.toLowerCase();
   return FORBIDDEN_HEDGES.filter((hedge) => lower.includes(hedge));
+}
+
+export function findDraftMarkers(text: string): string[] {
+  const matches = text.match(DRAFT_MARKER_PATTERN);
+  if (!matches) {
+    return [];
+  }
+  const unique = Array.from(new Set(matches.map((marker) => marker.toUpperCase())));
+  return unique;
 }

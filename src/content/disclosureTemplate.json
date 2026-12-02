@@ -24,7 +24,7 @@
     {
       "id": "conditions",
       "title": "Conditions",
-      "body": "The class relief is conditional. {{ENTITY_ID}} must keep the issuer reserves fully reserved and the token redeemable, must not use stablecoin assets for lending or rehypothecation, and must provide accurate information to the regulator on request."
+      "body": "The class relief is conditional. {{ENTITY_ID}} must keep the issuer's reserves fully reserved and the token redeemable, must not use stablecoin assets for lending or rehypothecation, and must provide accurate information to the regulator on request."
     },
     {
       "id": "reporting",

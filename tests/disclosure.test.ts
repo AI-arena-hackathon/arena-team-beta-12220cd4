@@ -23,6 +23,7 @@ describe('validateDisclosure', () => {
       missing: [],
       emptySections: [],
       forbiddenHedges: [],
+      draftMarkers: [],
     });
   });
 
@@ -53,6 +54,22 @@ describe('validateDisclosure', () => {
     expect(result.ok).toBe(false);
     expect(result.forbiddenHedges).toContain('might');
   });
+
+  it('flags draft markers in the disclosure copy', () => {
+    const draft: DisclosureTemplate = {
+      ...DISCLOSURE_TEMPLATE,
+      sections: DISCLOSURE_TEMPLATE.sections.map((s) =>
+        s.id === 'relief'
+          ? { ...s, body: 'The regulator TODO must approve this relief before it applies.' }
+          : s,
+      ),
+    };
+
+    const result = validateDisclosure(draft, ENTITY);
+
+    expect(result.ok).toBe(false);
+    expect(result.draftMarkers).toContain('TODO');
+  });
 });
 
 describe('buildDisclosureText', () => {
@@ -80,6 +97,12 @@ describe('buildDisclosureText', () => {
     expect(() => buildDisclosureText(ENTITY, broken)).toThrow(
       'Unknown disclosure placeholder: {{NEXUS}}',
     );
+  });
+
+  it('renders issuer reserve obligations with correct possessive copy', () => {
+    const text = buildDisclosureText(ENTITY);
+
+    expect(text).toContain("the issuer's reserves");
   });
 });
 

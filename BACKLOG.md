@@ -32,6 +32,11 @@ you're actively working on in In Progress, add follow-ups to Todo.
       `generatePlainLanguageDisclosure` reusing the shared validated pipeline
       (aggregation → render → gate); TDD via `tests/plainLanguage.test.ts`.
       (Turn: Accessibility & reach)
+- [x] Tone & copy hardening (copy & tone lane): disclosure validation gate now
+      flags draft markers (TODO/TBD/FIXME) alongside forbidden hedges and
+      reports them via `DisclosureValidation.draftMarkers`; shipped class-relief
+      conditions copy fixed to possessive form ("the issuer's reserves");
+      TDD via `tests/disclosure.test.ts` (Turn: Copy & tone)
 
 ## In Progress
 
@@ -52,6 +57,7 @@ you're actively working on in In Progress, add follow-ups to Todo.
 - [ ] Add streaming CSV bulk ingest (fast-csv) + SQLite persistence for the Data-Ingest Service (data-size risk).
 - [ ] Consolidate the repeated broken-template fixture boilerplate in `tests/disclosure.test.ts` into a shared helper.
 - [ ] Add an audience switch (`intermediary` vs `plainLanguage`) to the Disclosure Engine so the future Express endpoint can serve the right tone per entity.
+- [ ] Wire the shared disclosure tone gate (forbidden hedges + draft markers) into the future Express `GET /disclosure/:entityId` PDF error path.
 - [ ] Version-bump the plain-language template alongside the legal template when ASIC wording changes (regulatory wording drift follow-up).
 
 (End of file - total 49 lines)

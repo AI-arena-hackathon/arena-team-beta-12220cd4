@@ -7,11 +7,11 @@
 | Lint | `npm run lint` | SKIPPED (reason: no eslint config or lint script present in package.json) | — |
 | Test | `npm test` | PASS | 0 |
 | Security | `npm audit` + secret scan of diff | PASS | 0 / clean |
-| Diff | `git status --porcelain` + `git diff --stat` | — | — |
+| Diff | `git status --porcelain` + `git diff --stat` | 3 files changed | — |
 
 ## Test evidence
 - command: `npm test` (vitest run)
-- result: 23 passed, 0 failed, 0 skipped
+- result: 25 passed, 0 failed, 0 skipped
 - failing test names (if any): none
 
 ## Security notes
@@ -21,5 +21,3 @@
 ## Verdict
 READY
 All applicable verification phases passed (typecheck, test, security); build and lint were SKIPPED with reasons (no build pipeline / no lint config yet). No phase FAILed.
-
-(End of file - total 25 lines)
