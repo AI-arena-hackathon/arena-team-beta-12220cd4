@@ -1,0 +1,71 @@
+=== Build verification FAILED — turn team_be109511-8a51-4d32-86be-a70c869a33e9_turn8 ===
+Reported 2026-12-02T00:27:09Z
+This file is committed by the commit step so the next
+turn can see what broke. Fix the checks below, then rebuild.
+
+
+> stablecoin-class-relief-compliance-suite@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/workspace[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: [vitest-pool]: Worker forks emitted error.[39m
+[90m [2m❯[22m EventEmitter.onTaskError node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3526:21[22m[39m
+[90m [2m❯[22m EventEmitter.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3092:22[22m[39m
+[90m [2m❯[22m ChildProcess.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess._handle.onexit node:internal/child_process:[2m293:12[22m[39m
+
+[31m[1mCaused by: Error[22m: Worker exited unexpectedly[39m
+[90m [2m❯[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3090:33[22m[39m
+[90m [2m❯[22m ChildProcess.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess._handle.onexit node:internal/child_process:[2m293:12[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: [vitest-pool]: Worker forks emitted error.[39m
+[90m [2m❯[22m EventEmitter.onTaskError node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3526:21[22m[39m
+[90m [2m❯[22m EventEmitter.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3092:22[22m[39m
+[90m [2m❯[22m ChildProcess.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess._handle.onexit node:internal/child_process:[2m293:12[22m[39m
+
+[31m[1mCaused by: Error[22m: Worker exited unexpectedly[39m
+[90m [2m❯[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3090:33[22m[39m
+[90m [2m❯[22m ChildProcess.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess._handle.onexit node:internal/child_process:[2m293:12[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: [vitest-pool]: Worker forks emitted error.[39m
+[90m [2m❯[22m EventEmitter.onTaskError node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3526:21[22m[39m
+[90m [2m❯[22m EventEmitter.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3092:22[22m[39m
+[90m [2m❯[22m ChildProcess.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess._handle.onexit node:internal/child_process:[2m293:12[22m[39m
+
+[31m[1mCaused by: Error[22m: Worker exited unexpectedly[39m
+[90m [2m❯[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:[2m3090:33[22m[39m
+[90m [2m❯[22m ChildProcess.emit node:events:[2m524:28[22m[39m
+[90m [2m❯[22m ChildProcess._handle.onexit node:internal/child_process:[2m293:12[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [2mno tests[22m
+[2m      Tests [22m [2mno tests[22m
+[2m     Errors [22m [1m[31m3 errors[39m[22m
+[2m   Start at [22m 00:25:59
+[2m   Duration [22m 333ms[2m (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)[22m
+
+[vitest-pool]: Timeout terminating forks worker for test files /workspace/tests/transfers.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files /workspace/tests/disclosure.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files /workspace/tests/plainLanguage.test.ts.
+npm test failed (exit 1)
