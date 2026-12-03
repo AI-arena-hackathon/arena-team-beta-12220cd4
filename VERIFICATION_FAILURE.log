@@ -1,8 +1,15 @@
-=== Build verification FAILED — turn team_be109511-8a51-4d32-86be-a70c869a33e9_turn10 ===
-Reported 2026-12-03T00:18:08Z
+=== Build verification FAILED — turn team_be109511-8a51-4d32-86be-a70c869a33e9_turn11 ===
+Reported 2026-12-03T00:51:36Z
 This file is committed by the commit step so the next
 turn can see what broke. Fix the checks below, then rebuild.
 
+src/db/database.ts(111,15): error TS2352: Conversion of type 'ParamsObject' to type 'TransferRow' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type 'ParamsObject' is missing the following properties from type 'TransferRow': id, entity_id, token, amount, timestamp
+src/db/database.ts(130,15): error TS2352: Conversion of type 'ParamsObject' to type 'TransferRow' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type 'ParamsObject' is missing the following properties from type 'TransferRow': id, entity_id, token, amount, timestamp
+src/db/database.ts(153,15): error TS2352: Conversion of type 'ParamsObject' to type 'AuditLogRow' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type 'ParamsObject' is missing the following properties from type 'AuditLogRow': id, entity_id, action, details, timestamp
+TypeScript type-check failed (npx tsc --noEmit) — if typescript is not in devDependencies, add it with: npm install --save-dev typescript
 
 > stablecoin-class-relief-compliance-suite@0.1.0 test
 > vitest run
@@ -62,8 +69,8 @@ This might cause false positive tests. Resolve unhandled errors to make sure you
 [2m Test Files [22m [2mno tests[22m
 [2m      Tests [22m [2mno tests[22m
 [2m     Errors [22m [1m[31m3 errors[39m[22m
-[2m   Start at [22m 00:16:58
-[2m   Duration [22m 309ms[2m (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)[22m
+[2m   Start at [22m 00:50:26
+[2m   Duration [22m 473ms[2m (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)[22m
 
 [vitest-pool]: Timeout terminating forks worker for test files /workspace/tests/transfers.test.ts.
 [vitest-pool]: Timeout terminating forks worker for test files /workspace/tests/disclosure.test.ts.
