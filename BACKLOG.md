@@ -37,6 +37,10 @@ you're actively working on in In Progress, add follow-ups to Todo.
       reports them via `DisclosureValidation.draftMarkers`; shipped class-relief
       conditions copy fixed to possessive form ("the issuer's reserves");
       TDD via `tests/disclosure.test.ts` (Turn: Copy & tone)
+- [x] Replace lexicographic ISO-string period comparisons in `aggregateTransfers`
+      with real date parsing (`parseDate` helper) for robust timezone-aware
+      filtering; added tests for milliseconds, timezone offsets, and date-only
+      boundaries in `tests/transfers.test.ts` (Turn: Core algorithm)
 
 ## In Progress
 
@@ -53,7 +57,6 @@ you're actively working on in In Progress, add follow-ups to Todo.
 - [ ] Add follow-up tasks here as the build progresses
 - [ ] Wire the Disclosure Engine (`generateDisclosure` / `validateDisclosure`) into the Express API `GET /disclosure/:entityId` and stream the PDF via pdf-make.
 - [ ] Re-run `npm audit` after any future dependency changes (vitest upgraded 2.x -> 4.1.12 during the copy & tone turn; 0 findings at turn close).
-- [ ] Replace lexicographic ISO-string period comparisons in `aggregateTransfers` with real date parsing once Express ingestion normalises timestamps.
 - [ ] Add streaming CSV bulk ingest (fast-csv) + SQLite persistence for the Data-Ingest Service (data-size risk).
 - [ ] Consolidate the repeated broken-template fixture boilerplate in `tests/disclosure.test.ts` into a shared helper.
 - [ ] Add an audience switch (`intermediary` vs `plainLanguage`) to the Disclosure Engine so the future Express endpoint can serve the right tone per entity.

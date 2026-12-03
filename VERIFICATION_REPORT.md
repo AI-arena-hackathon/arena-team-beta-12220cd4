@@ -11,7 +11,7 @@
 
 ## Test evidence
 - command: `npm test` (vitest run)
-- result: 25 passed, 0 failed, 0 skipped
+- result: 29 passed, 0 failed, 0 skipped
 - failing test names (if any): none
 
 ## Security notes
@@ -20,4 +20,4 @@
 
 ## Verdict
 READY
-All applicable verification phases passed (typecheck, test, security); build and lint were SKIPPED with reasons (no build pipeline / no lint config yet). No phase FAILed.
+All applicable verification phases passed (typecheck, test, security); build and lint were SKIPPED with reasons (no build pipeline / no lint config yet). No phase FAILed. Core algorithm fix: replaced lexicographic ISO-string period comparisons in `aggregateTransfers` with real date parsing (`parseDate` helper) and added tests for milliseconds, timezone offsets, and date-only boundaries.

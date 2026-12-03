@@ -8,6 +8,14 @@ const TRANSFERS: TokenTransfer[] = [
   { id: 't3', entityId: 'ENT-002', token: 'USDY', amount: 99, timestamp: '2026-03-01T00:00:00Z' },
 ];
 
+const TRANSFERS_WITH_VARIOUS_FORMATS: TokenTransfer[] = [
+  { id: 't1', entityId: 'ENT-001', token: 'USDY', amount: 10, timestamp: '2026-02-01T00:00:00Z' },
+  { id: 't2', entityId: 'ENT-001', token: 'USDY', amount: 5.5, timestamp: '2026-03-15T12:30:45.123Z' },
+  { id: 't3', entityId: 'ENT-001', token: 'USDY', amount: 7, timestamp: '2026-04-01T00:00:00+00:00' },
+  { id: 't4', entityId: 'ENT-001', token: 'USDY', amount: 3, timestamp: '2026-05-15T00:00:00-05:00' },
+  { id: 't5', entityId: 'ENT-002', token: 'USDY', amount: 99, timestamp: '2026-03-01T00:00:00Z' },
+];
+
 describe('aggregateTransfers', () => {
   it('aggregates in-period transfers into disclosure stats', () => {
     const stats: DisclosureStats = aggregateTransfers(
@@ -51,6 +59,62 @@ describe('aggregateTransfers', () => {
       firstActivity: null,
       lastActivity: null,
     });
+  });
+});
+
+describe('aggregateTransfers with various ISO date formats', () => {
+  it('handles timestamps with milliseconds and different timezone offsets', () => {
+    const stats = aggregateTransfers(
+      TRANSFERS_WITH_VARIOUS_FORMATS,
+      'ENT-001',
+      '2026-01-01T00:00:00Z',
+      '2026-06-30T23:59:59Z',
+    );
+
+    expect(stats.transferCount).toBe(4);
+    expect(stats.totalVolume).toBe(25.5);
+    expect(stats.firstActivity).toBe('2026-02-01T00:00:00Z');
+    expect(stats.lastActivity).toBe('2026-05-15T00:00:00-05:00');
+  });
+
+  it('correctly filters by period boundaries with timezone-aware parsing', () => {
+    const stats = aggregateTransfers(
+      TRANSFERS_WITH_VARIOUS_FORMATS,
+      'ENT-001',
+      '2026-03-01T00:00:00Z',
+      '2026-04-30T23:59:59Z',
+    );
+
+    expect(stats.transferCount).toBe(2);
+    expect(stats.totalVolume).toBe(12.5);
+    expect(stats.firstActivity).toBe('2026-03-15T12:30:45.123Z');
+    expect(stats.lastActivity).toBe('2026-04-01T00:00:00+00:00');
+  });
+
+  it('handles period boundaries at exact timestamp matches', () => {
+    const stats = aggregateTransfers(
+      TRANSFERS_WITH_VARIOUS_FORMATS,
+      'ENT-001',
+      '2026-03-15T12:30:45.123Z',
+      '2026-03-15T12:30:45.123Z',
+    );
+
+    expect(stats.transferCount).toBe(1);
+    expect(stats.totalVolume).toBe(5.5);
+    expect(stats.firstActivity).toBe('2026-03-15T12:30:45.123Z');
+    expect(stats.lastActivity).toBe('2026-03-15T12:30:45.123Z');
+  });
+
+  it('handles date-only period boundaries (no time component)', () => {
+    const stats = aggregateTransfers(
+      TRANSFERS_WITH_VARIOUS_FORMATS,
+      'ENT-001',
+      '2026-03-15',
+      '2026-04-01',
+    );
+
+    expect(stats.transferCount).toBe(2);
+    expect(stats.totalVolume).toBe(12.5);
   });
 });
 

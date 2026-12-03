@@ -61,18 +61,30 @@ export function validateTransfer(transfer: TokenTransfer): TransferValidation {
   return { ok: errors.length === 0, errors };
 }
 
+function parseDate(dateString: string): Date {
+  const parsed = Date.parse(dateString);
+  if (Number.isNaN(parsed)) {
+    throw new Error(`Invalid date string: ${dateString}`);
+  }
+  return new Date(parsed);
+}
+
 export function aggregateTransfers(
   transfers: TokenTransfer[],
   entityId: string,
   periodStart: string,
   periodEnd: string,
 ): DisclosureStats {
-  const inPeriod = transfers.filter(
-    (transfer) =>
-      transfer.entityId === entityId &&
-      transfer.timestamp >= periodStart &&
-      transfer.timestamp <= periodEnd,
-  );
+  const periodStartDate = parseDate(periodStart);
+  const periodEndDate = parseDate(periodEnd);
+
+  const inPeriod = transfers.filter((transfer) => {
+    if (transfer.entityId !== entityId) {
+      return false;
+    }
+    const transferDate = parseDate(transfer.timestamp);
+    return transferDate >= periodStartDate && transferDate <= periodEndDate;
+  });
 
   if (inPeriod.length === 0) {
     return { ...EMPTY_DISCLOSURE_STATS, entityId, periodStart, periodEnd };
@@ -81,7 +93,10 @@ export function aggregateTransfers(
   const totalVolume = Math.round(
     inPeriod.reduce((sum, transfer) => sum + transfer.amount, 0) * 100,
   ) / 100;
-  const timestamps = inPeriod.map((transfer) => transfer.timestamp).sort();
+
+  const sortedTransfers = [...inPeriod].sort(
+    (a, b) => parseDate(a.timestamp).getTime() - parseDate(b.timestamp).getTime(),
+  );
 
   return {
     entityId,
@@ -89,7 +104,7 @@ export function aggregateTransfers(
     periodEnd,
     transferCount: inPeriod.length,
     totalVolume,
-    firstActivity: timestamps[0],
-    lastActivity: timestamps[timestamps.length - 1],
+    firstActivity: sortedTransfers[0].timestamp,
+    lastActivity: sortedTransfers[sortedTransfers.length - 1].timestamp,
   };
 }
